@@ -10,13 +10,11 @@
   },
   "files": [
     "common",
-    "installer",
     "launcher",
     "languages.json"
   ],
   "exports": {
     "./common/*": "./common/*",
-    "./installer/*": "./installer/*",
     "./launcher/*": "./launcher/*",
     "./languages.json": "./languages.json",
     "./package.json": "./package.json"
