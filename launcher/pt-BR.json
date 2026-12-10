@@ -2213,6 +2213,8 @@
     "instructions": "Verifique a forma correta de instalar algum deles na sua distro Linux, garantindo assim a execução normal do jogo"
   },
   "catalogue": {
+    "page_load_failed": "Não foi possível carregar esta página do catálogo.",
+    "retry_page": "Tentar novamente",
     "search": "Filtrar…",
     "developers": "Desenvolvedores",
     "genres": "Gêneros",

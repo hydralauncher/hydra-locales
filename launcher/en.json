@@ -298,6 +298,8 @@
     "installation_complete_message": "Common redistributables installed successfully"
   },
   "catalogue": {
+    "page_load_failed": "Could not load this catalogue page.",
+    "retry_page": "Try again",
     "search": "Filter…",
     "developers": "Developers",
     "genres": "Genres",
