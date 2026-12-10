@@ -3918,12 +3918,22 @@
     "description_placeholder_bug": "What were you doing, what did you expect, and what happened instead? Steps to make it happen again help a lot.",
     "description_placeholder_feature": "Describe what it should do and why it would help you.",
     "description_placeholder_other": "Tell us what is on your mind.",
+    "attachments_label": "Screenshots and videos",
+    "add_attachments": "Add screenshot or video",
+    "attachments_hint": "You can also paste or drop them here. Images up to {{image}} MB, videos up to {{video}} MB.",
+    "attachment_types": "Images and videos",
+    "drop_files": "Drop images or videos to attach them",
+    "attachment_too_many_one": "You can attach up to {{count}} file",
+    "attachment_too_many_other": "You can attach up to {{count}} files",
+    "attachment_too_large": "{{name}} is too large. Images can be up to {{image}} MB and videos up to {{video}} MB.",
+    "attachment_unsupported": "{{name}} isn't a supported image or video.",
     "disclaimer": "Your Hydra version, the page you are on, your system details and recent app logs are sent with this report to help us investigate.",
     "back": "Back",
     "send_bug": "Send report",
     "send_feature": "Send suggestion",
     "send_other": "Send feedback",
     "sending": "Sending…",
+    "sending_progress": "Sending… {{progress}}%",
     "sent_bug": "Bug report sent",
     "sent_feature": "Suggestion sent",
     "sent_other": "Feedback sent",
@@ -3931,6 +3941,7 @@
     "send_another": "Send another",
     "close": "Close",
     "rate_limited": "You've sent a lot of feedback recently. Try again in a little while.",
-    "failed": "Couldn't send your feedback. Try again."
+    "failed": "Couldn't send your feedback. Try again.",
+    "attachments_failed": "Your feedback was sent, but some attachments couldn't be uploaded."
   }
 }

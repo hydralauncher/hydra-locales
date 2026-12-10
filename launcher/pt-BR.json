@@ -3884,12 +3884,22 @@
     "description_placeholder_bug": "O que você estava fazendo, o que esperava e o que aconteceu? Passos para repetir o problema ajudam muito.",
     "description_placeholder_feature": "Descreva o que deveria fazer e por que ajudaria você.",
     "description_placeholder_other": "Conte o que você está pensando.",
+    "attachments_label": "Capturas de tela e vídeos",
+    "add_attachments": "Adicionar imagem ou vídeo",
+    "attachments_hint": "Você também pode colar ou arrastar arquivos aqui. Imagens de até {{image}} MB, vídeos de até {{video}} MB.",
+    "attachment_types": "Imagens e vídeos",
+    "drop_files": "Solte imagens ou vídeos para anexá-los",
+    "attachment_too_many_one": "Você pode anexar até {{count}} arquivo",
+    "attachment_too_many_other": "Você pode anexar até {{count}} arquivos",
+    "attachment_too_large": "{{name}} é grande demais. Imagens podem ter até {{image}} MB e vídeos até {{video}} MB.",
+    "attachment_unsupported": "{{name}} não é uma imagem ou vídeo compatível.",
     "disclaimer": "A versão da Hydra, a página em que você está, os detalhes do seu sistema e os logs recentes do app são enviados com este relato para nos ajudar a investigar.",
     "back": "Voltar",
     "send_bug": "Enviar relato",
     "send_feature": "Enviar sugestão",
     "send_other": "Enviar feedback",
     "sending": "Enviando…",
+    "sending_progress": "Enviando… {{progress}}%",
     "sent_bug": "Relato enviado",
     "sent_feature": "Sugestão enviada",
     "sent_other": "Feedback enviado",
@@ -3897,6 +3907,7 @@
     "send_another": "Enviar outro",
     "close": "Fechar",
     "rate_limited": "Você enviou muitos feedbacks recentemente. Tente de novo daqui a pouco.",
-    "failed": "Não foi possível enviar seu feedback. Tente de novo."
+    "failed": "Não foi possível enviar seu feedback. Tente de novo.",
+    "attachments_failed": "Seu feedback foi enviado, mas alguns anexos não puderam ser enviados."
   }
 }
