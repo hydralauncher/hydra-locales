@@ -7,8 +7,15 @@ const shouldFix = process.argv.includes("--fix");
 const SOURCE_LANGUAGE = "en";
 const LANGUAGES_FILE = join(root, "languages.json");
 const PLURAL_SUFFIX = /^(.+)_(zero|one|two|few|many|other)$/;
+// i18next reads key_zero for a count of 0 in every language, so it is allowed
+// even where Intl.PluralRules has no "zero" category.
+const I18NEXT_ZERO = "zero";
 const PLACEHOLDER = /\{\{\s*([^\s,}]+)[^}]*\}\}/g;
 const SKIPPED_DIRECTORIES = new Set(["scripts", "node_modules"]);
+// Folders where a language may leave keys out; the app shows the English text
+// for them. The launcher adds strings with every release, before translators
+// get to them.
+const PARTIAL_FOLDERS = new Set(["launcher"]);
 
 const errors = [];
 const report = (file, key, message) =>
@@ -37,18 +44,33 @@ const readJson = (file) => {
   return value;
 };
 
+const isObject = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+
+// A catalog is flat ({"key": "text"}) or grouped one level deep into i18next
+// namespaces ({"namespace": {"key": "text"}}). Namespaced keys are checked as
+// "namespace.key".
 const readCatalog = (file) => {
   const catalog = readJson(file);
   if (catalog === undefined) return null;
-  if (!catalog || typeof catalog !== "object" || Array.isArray(catalog)) {
-    report(file, null, "must be a flat JSON object");
+  if (!isObject(catalog)) {
+    report(file, null, "must be a JSON object");
     return null;
   }
-  for (const [key, value] of Object.entries(catalog)) {
+  const strings = {};
+  const add = (key, value) => {
+    strings[key] = value;
     if (typeof value !== "string") report(file, key, "value must be a string");
     else if (value.trim() === "") report(file, key, "value is empty");
+  };
+  for (const [key, value] of Object.entries(catalog)) {
+    if (!isObject(value)) {
+      add(key, value);
+      continue;
+    }
+    for (const [name, text] of Object.entries(value)) add(`${key}.${name}`, text);
   }
-  return catalog;
+  return strings;
 };
 
 const canonicalCodeOf = (code) => {
@@ -116,7 +138,7 @@ const checkCatalog = (file, code, catalog, source) => {
   for (const [key, value] of Object.entries(catalog)) {
     if (typeof value !== "string") continue;
     const pluralForm = pluralFormOf(source, key);
-    if (pluralForm && !categories.has(pluralForm.category)) {
+    if (pluralForm && pluralForm.category !== I18NEXT_ZERO && !categories.has(pluralForm.category)) {
       report(file, key, `"${pluralForm.category}" is not a plural form in ${code}`);
     }
     if (code === SOURCE_LANGUAGE) continue;
@@ -128,7 +150,11 @@ const checkCatalog = (file, code, catalog, source) => {
     const expected = placeholdersOf(resolved.reference);
     const actual = placeholdersOf(value);
     for (const name of actual) {
-      if (!expected.has(name)) report(file, key, `unknown placeholder {{${name}}}`);
+      if (expected.has(name)) continue;
+      // a language's "one" form can cover more than 1 (21, 31 in Russian), so
+      // it may show the count where English doesn't
+      if (resolved.isPluralForm && name === "count") continue;
+      report(file, key, `unknown placeholder {{${name}}}`);
     }
     for (const name of expected) {
       if (actual.has(name)) continue;
@@ -181,6 +207,7 @@ let checkedFiles = 0;
 for (const directory of folders) {
   const sourceFile = join(directory, `${SOURCE_LANGUAGE}.json`);
   const source = readCatalog(sourceFile) ?? {};
+  const isPartial = PARTIAL_FOLDERS.has(relative(root, directory).replaceAll("\\", "/"));
   const names = readdirSync(directory).sort();
   for (const code of languages) {
     if (!names.includes(`${code}.json`)) {
@@ -202,7 +229,7 @@ for (const directory of folders) {
       continue;
     }
     checkCatalog(file, code, catalog, source);
-    if (hasLanguageList) checkCompleteness(file, code, catalog, source);
+    if (hasLanguageList && !isPartial) checkCompleteness(file, code, catalog, source);
   }
 }
 
@@ -212,5 +239,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `${checkedFiles} file(s) in ${folders.length} folder(s) are valid and cover all ${languages.length} languages`
+  `${checkedFiles} file(s) in ${folders.length} folder(s) are valid for ${languages.length} languages`
 );
