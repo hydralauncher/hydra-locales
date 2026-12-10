@@ -14,7 +14,7 @@
   },
   "uninstall": {
     "confirm": "Dezinstalezi Hydra? Biblioteca, salvările și setările rămân pe acest PC.",
-    "done": "Dezinstalarea Hydra s-a încheiat.",
+    "done": "Aplicația Hydra a fost dezinstalată.",
     "in_use": "Hydra încă rulează. Închide aplicația, apoi încearcă din nou.",
     "failed": "Nu s-a putut dezinstala complet Hydra."
   },
@@ -39,10 +39,10 @@
     "disk_full_body": "Eliberează spațiu pe unitatea Windows, apoi încearcă din nou.",
     "file_error_title": "Fișierele Hydra nu au putut fi salvate",
     "file_error_body": "Windows a blocat scrierea fișierelor Hydra. Verifică antivirusul, apoi încearcă din nou.",
-    "install_failed_title": "Instalarea Hydra a eșuat",
+    "install_failed_title": "Nu s-a putut instala Hydra",
     "install_failed_body": "Este posibil ca Hydra să ruleze încă. Închide aplicația, apoi încearcă din nou.",
     "launch_failed_title": "Hydra nu s-a deschis",
-    "launch_failed_body": "Windows sau antivirusul a împiedicat deschiderea Hydra. Încearcă din nou și permite rularea aplicației.",
+    "launch_failed_body": "Windows sau antivirusul a împiedicat deschiderea aplicației Hydra. Încearcă din nou și permite-i să ruleze.",
     "unknown_title": "A apărut o problemă",
     "unknown_body": "Instalarea nu a putut continua. Încearcă din nou. Dacă problema persistă, detaliile de mai jos te ajută să o raportezi."
   }

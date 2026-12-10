@@ -10,7 +10,7 @@
     "done_message": "Hydra está instalado. Encontrarás el acceso directo en tu escritorio.",
     "open_hydra": "Abrir Hydra",
     "try_again": "Reintentar",
-    "install_anyway": "Instalar de todos modos"
+    "install_anyway": "Instalar igualmente"
   },
   "uninstall": {
     "confirm": "¿Desinstalar Hydra? Tu biblioteca, tus partidas guardadas y tu configuración se quedan en este PC.",

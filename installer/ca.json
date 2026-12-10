@@ -30,7 +30,7 @@
     "server_error_title": "Error als servidors de l'Hydra",
     "server_error_body": "El servei de baixades ha retornat un error. Espera uns minuts i torna-ho a provar.",
     "bad_release_title": "No s'ha trobat la versió més recent",
-    "bad_release_body": "La informació de versió que ha rebut l'Hydra era incompleta. Normalment se soluciona sol en pocs minuts.",
+    "bad_release_body": "La informació de versió que ha rebut l'Hydra era incompleta. Normalment es resol tot sol en pocs minuts.",
     "verify_failed_title": "Error en verificar la baixada",
     "verify_failed_body": "Els fitxers de l'Hydra no coincideixen amb la seva signatura, així que no s'ha instal·lat res. Torna-ho a provar d'aquí a uns minuts.",
     "interrupted_title": "Baixada interrompuda",
