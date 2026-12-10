@@ -7,7 +7,7 @@
     "installing_title": "در حال نصب Hydra",
     "progress": "{{downloaded}} از {{total}}",
     "done_title": "همه‌چیز آماده است",
-    "done_message": "Hydra نصب شد. آن را روی دسک‌تاپ خود پیدا می‌کنید.",
+    "done_message": "Hydra نصب شد. آن را روی دسکتاپ خود پیدا می‌کنید.",
     "open_hydra": "باز کردن Hydra",
     "try_again": "تلاش دوباره",
     "install_anyway": "به هر حال نصب شود"
