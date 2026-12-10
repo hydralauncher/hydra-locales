@@ -5,6 +5,7 @@ Translations shared across Hydra projects. Every folder that holds an `en.json` 
 | Folder | Used by | What it holds |
 | --- | --- | --- |
 | `common/push/` | hydra-api | Text for push notifications on Android and iOS |
+| `installer/` | hydra-installer | The Windows installer and uninstaller |
 | `launcher/` | Hydra Neo (desktop) and Hydra in the browser | The launcher's interface |
 
 `common/` holds strings that more than one project shows to users. Strings that belong to a single app (Big Picture, mobile) will get their own folders as they move here.
@@ -39,9 +40,11 @@ Pin a release tag as a git dependency:
 "@hydralauncher/locales": "github:hydralauncher/hydra-locales#v0.1.0"
 ```
 
-Files are then available at `@hydralauncher/locales/common/push/<language>.json` or `@hydralauncher/locales/launcher/<language>.json`, and the list of languages at `@hydralauncher/locales/languages.json`. Projects without npm can add this repository as a git submodule pinned to the same tag.
+Files are then available at `@hydralauncher/locales/common/push/<language>.json`, `@hydralauncher/locales/installer/<language>.json` or `@hydralauncher/locales/launcher/<language>.json`, and the list of languages at `@hydralauncher/locales/languages.json`. Projects without npm can add this repository as a git submodule pinned to the same tag.
 
 Hydra Neo does that: this repository is its `assets/locales` submodule, and both the desktop app and the web app read `launcher/` from there. A change to `launcher/en.json` lands here first; the Neo pull request that uses it then moves the submodule to that commit.
+
+hydra-installer does the same with `installer/`: it embeds every file in that folder when it builds, so a language added here reaches the installer once its submodule moves, with no change to its code.
 
 ## Releasing
 
