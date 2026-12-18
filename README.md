@@ -22,12 +22,10 @@ Files are flat [i18next](https://www.i18next.com/) JSON, named after the languag
 
 A pull request that adds or renames a key in `en.json` has to translate it into every listed language in the same pull request. CI rejects it otherwise, so nothing reaches users in English by accident. To add a language, list it in `languages.json` and add its complete file in every folder.
 
-`common/push/` is the exception: a language may leave out a key that replaces an older one, and hydra-api shows the older key in that language until someone translates the new one. A key with no older equivalent still has to be translated everywhere, so check that by hand in review. Every key a file does have must exist in `en.json` with the same placeholders, and a plural key that a language has must have all of its plural forms.
-
 ## Translating
 
 1. Edit or create `<folder>/<language>.json`, for example `common/push/de.json`.
-2. Run `node scripts/validate.mjs`. It checks JSON syntax, formatting, placeholders, plural forms, language codes, and that every listed language has every key (outside `common/push/`). `node scripts/validate.mjs --fix` repairs formatting.
+2. Run `node scripts/validate.mjs`. It checks JSON syntax, formatting, placeholders, plural forms, language codes, and that every listed language has every key. `node scripts/validate.mjs --fix` repairs formatting.
 3. Open a pull request.
 
 ## Using it in a project
