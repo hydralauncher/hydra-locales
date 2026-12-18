@@ -9,6 +9,7 @@ const LANGUAGES_FILE = join(root, "languages.json");
 const PLURAL_SUFFIX = /^(.+)_(zero|one|two|few|many|other)$/;
 const PLACEHOLDER = /\{\{\s*([^\s,}]+)[^}]*\}\}/g;
 const SKIPPED_DIRECTORIES = new Set(["scripts", "node_modules"]);
+const PARTIAL_FOLDERS = new Set(["common/push"]);
 
 const errors = [];
 const report = (file, key, message) =>
@@ -138,14 +139,16 @@ const checkCatalog = (file, code, catalog, source) => {
   }
 };
 
-const checkCompleteness = (file, code, catalog, source) => {
+const checkCompleteness = (file, code, catalog, source, isPartial) => {
   const categories = pluralCategoriesOf(code);
   const pluralBases = new Set();
   for (const key of Object.keys(source)) {
     const pluralForm = pluralFormOf(source, key);
     if (pluralForm) {
-      pluralBases.add(pluralForm.base);
-    } else if (!(key in catalog)) {
+      if (!isPartial || Object.keys(catalog).some((name) => pluralFormOf(source, name)?.base === pluralForm.base)) {
+        pluralBases.add(pluralForm.base);
+      }
+    } else if (!isPartial && !(key in catalog)) {
       report(file, key, `missing, every language in languages.json needs every key in ${SOURCE_LANGUAGE}.json`);
     }
   }
@@ -181,6 +184,7 @@ let checkedFiles = 0;
 for (const directory of folders) {
   const sourceFile = join(directory, `${SOURCE_LANGUAGE}.json`);
   const source = readCatalog(sourceFile) ?? {};
+  const isPartial = PARTIAL_FOLDERS.has(relative(root, directory).replaceAll("\\", "/"));
   const names = readdirSync(directory).sort();
   for (const code of languages) {
     if (!names.includes(`${code}.json`)) {
@@ -202,7 +206,7 @@ for (const directory of folders) {
       continue;
     }
     checkCatalog(file, code, catalog, source);
-    if (hasLanguageList) checkCompleteness(file, code, catalog, source);
+    if (hasLanguageList) checkCompleteness(file, code, catalog, source, isPartial);
   }
 }
 
